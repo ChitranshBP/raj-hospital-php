@@ -767,15 +767,15 @@ Private Hospital in Ranchi
                 <div
                     class="group bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-2xl transition-all duration-300 border border-gray-100 hover:border-orange-500/40 fade-in">
                     <div class="relative w-full h-48 bg-gray-50 overflow-hidden">
-                        <img src="assets/home-img/Why-Choose-Raj Hospitals/30+ Years-of-Excellence.webp"
-                            alt="30+ Years of Service"
-                            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <img src="assets/logo/35-years-logo.webp"
+                            alt="35 Years of Care, Competence, Compassion and Commitment"
+                            class="w-full h-full object-contain bg-white p-4 group-hover:scale-110 transition-transform duration-500">
                         <div class="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent"></div>
                     </div>
                     <div class="p-6">
                         <h3 class="font-bold text-gray-900 text-xl mb-3 group-hover:text-orange-500 transition-colors">
-                            30+ Years of Service</h3>
-                        <p class="text-gray-600 leading-relaxed">Three decades of healthcare service in Ranchi
+                            35+ Years of Service</h3>
+                        <p class="text-gray-600 leading-relaxed">More than three decades of healthcare service in Ranchi
                         </p>
                     </div>
                 </div>
@@ -877,7 +877,7 @@ Private Hospital in Ranchi
                     <!-- Stats Grid -->
                     <div class="grid grid-cols-2 gap-3 mt-5">
                         <div class="text-center bg-orange-50 rounded-lg p-3 border border-orange-200">
-                            <h3 class="text-2xl font-bold text-[#0191C7]">30+</h3>
+                            <h3 class="text-2xl font-bold text-[#0191C7]">35+</h3>
                             <p class="text-gray-600 text-xs font-medium">Years of Service</p>
                         </div>
                         <div class="text-center bg-blue-50 rounded-lg p-3 border border-blue-200">

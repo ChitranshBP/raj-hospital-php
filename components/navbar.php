@@ -213,6 +213,9 @@ function getSpecialtySlug($name, $category)
                     <img id="main-logo" src="/assets/Header/main-logo_ranchi.webp"
                         alt="Main Logo"
                         class="object-contain transition-all duration-300 w-[80px] h-[80px] sm:w-[110px] sm:h-[110px] md:w-[130px] md:h-[130px] lg:w-[160px] lg:h-[160px]">
+                    <img id="anniversary-logo" src="/assets/logo/35-years-logo.webp"
+                        alt="35 Years of Care, Competence, Compassion and Commitment" width="420" height="299"
+                        class="object-contain w-auto h-[40px] sm:h-[56px] md:h-[64px] lg:h-[76px]">
                     <div id="nabh-logos"
                         class="flex space-x-1 sm:space-x-3 md:space-x-2 lg:space-x-2 transition-all duration-300">
                         <img src="/assets/Header/NABL_logo-1.webp" alt="NABH Logo 1"
