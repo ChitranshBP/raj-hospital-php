@@ -1264,17 +1264,31 @@ Private Hospital in Ranchi
 
     <?php include $base_url . 'components/footer.php'; ?>
 
-    <!-- Homepage Popup Modal -->
-    <!-- <div id="homepage-popup" class="fixed inset-0 z-[60] flex items-center justify-center bg-black/70 backdrop-blur-sm px-4 hidden transition-opacity duration-300">
+    <!-- Homepage Popup Modal: one slide per poster. data-until = last day the poster is shown (YYYY-MM-DD). -->
+    <div id="homepage-popup" class="fixed inset-0 z-[60] flex items-center justify-center bg-black/70 backdrop-blur-sm px-4 hidden transition-opacity duration-300">
         <div class="relative w-fit max-w-[95vw] md:max-w-[80vw] lg:max-w-[1000px] mx-auto rounded-xl shadow-2xl bg-transparent overflow-hidden transform transition-all duration-300 scale-95 opacity-0 inline-block align-middle leading-none" id="popup-content">
             <button id="close-popup" class="absolute top-2 right-2 md:top-3 md:right-3 z-10 w-8 h-8 md:w-9 md:h-9 bg-black/60 hover:bg-black/80 rounded-full flex items-center justify-center transition-all duration-300 text-white cursor-pointer shadow-lg outline-none" aria-label="Close Popup">
                 <i data-feather="x" class="w-4 h-4 md:w-5 md:h-5"></i>
             </button>
-            <a href="contact.php" class="block w-full h-full">
-                <img src="assets/popup/oct-2026-popup.jpeg" alt="Raj Hospital Announcement" class="w-auto h-auto max-w-full max-h-[85vh] object-contain block mx-auto rounded-lg">
+            <a href="contact.php" class="popup-slide block w-full h-full" data-until="2026-12-18">
+                <img src="assets/popup/popup-dr-asheem-narayan-dec-2026.webp" width="1000" height="2000"
+                    alt="Dr. Asheem Narayan, Orthopaedics, OPD consultation and surgery at Raj Hospitals, 10 to 18 December, 5 PM to 7 PM. Appointments: 97714 88888"
+                    class="w-auto h-auto max-w-[90vw] max-h-[85vh] object-contain block mx-auto rounded-lg">
             </a>
+            <a href="contact.php" class="popup-slide hidden w-full h-full" data-until="2026-12-17">
+                <img src="assets/popup/popup-dr-ajit-kumar-surin-dec-2026.webp" width="1000" height="2000" loading="lazy"
+                    alt="Dr. Ajit Kumar Surin, Rheumatology and Immunology, OPD consultation at Raj Hospitals on 16 and 17 December 2026. Appointments: 97714 88888"
+                    class="w-auto h-auto max-w-[90vw] max-h-[85vh] object-contain block mx-auto rounded-lg">
+            </a>
+            <button id="popup-prev" class="absolute left-2 top-1/2 -translate-y-1/2 z-10 w-8 h-8 md:w-9 md:h-9 bg-black/60 hover:bg-black/80 rounded-full flex items-center justify-center text-white shadow-lg outline-none" aria-label="Previous poster">
+                <i data-feather="chevron-left" class="w-4 h-4 md:w-5 md:h-5"></i>
+            </button>
+            <button id="popup-next" class="absolute right-2 top-1/2 -translate-y-1/2 z-10 w-8 h-8 md:w-9 md:h-9 bg-black/60 hover:bg-black/80 rounded-full flex items-center justify-center text-white shadow-lg outline-none" aria-label="Next poster">
+                <i data-feather="chevron-right" class="w-4 h-4 md:w-5 md:h-5"></i>
+            </button>
+            <div id="popup-dots" class="absolute bottom-3 left-0 right-0 z-10 flex justify-center gap-2"></div>
         </div>
-    </div> -->
+    </div>
 
     <!-- Video Modal -->
     <div id="video-modal"
@@ -1303,13 +1317,70 @@ Private Hospital in Ranchi
             const popupContent = document.getElementById('popup-content');
             const closePopupBtn = document.getElementById('close-popup');
 
+            // Drop posters whose date has passed; hide the popup if none are left
+            const popupNow = new Date();
+            const popupToday = popupNow.getFullYear() + '-' + String(popupNow.getMonth() + 1).padStart(2, '0') + '-' + String(popupNow.getDate()).padStart(2, '0');
+            const popupSlides = Array.from(document.querySelectorAll('#homepage-popup .popup-slide'))
+                .filter(slide => {
+                    if (slide.dataset.until && slide.dataset.until < popupToday) { slide.remove(); return false; }
+                    return true;
+                });
+            let popupIndex = 0;
+            // Rotate posters every 5 seconds once the popup is open; a manual click restarts the timer
+            let popupTimer = null;
+            const startPopupTimer = () => {
+                clearInterval(popupTimer);
+                if (popupSlides.length < 2) return;
+                popupTimer = setInterval(() => {
+                    if (!popup.classList.contains('hidden')) showPopupSlide(popupIndex + 1);
+                }, 5000);
+            };
+            const popupDots = document.getElementById('popup-dots');
+            const popupPrevBtn = document.getElementById('popup-prev');
+            const popupNextBtn = document.getElementById('popup-next');
+            const showPopupSlide = (i) => {
+                popupIndex = (i + popupSlides.length) % popupSlides.length;
+                popupSlides.forEach((slide, n) => {
+                    slide.classList.toggle('hidden', n !== popupIndex);
+                    slide.classList.toggle('block', n === popupIndex);
+                });
+                if (popupDots) {
+                    Array.from(popupDots.children).forEach((dot, n) => {
+                        dot.classList.toggle('bg-white', n === popupIndex);
+                        dot.classList.toggle('bg-white/50', n !== popupIndex);
+                    });
+                }
+            };
+            if (popupSlides.length > 1) {
+                popupSlides.forEach((_, n) => {
+                    const dot = document.createElement('button');
+                    dot.className = 'w-2.5 h-2.5 rounded-full shadow';
+                    dot.setAttribute('aria-label', 'Show poster ' + (n + 1));
+                    dot.addEventListener('click', () => { showPopupSlide(n); startPopupTimer(); });
+                    popupDots.appendChild(dot);
+                });
+                popupPrevBtn.addEventListener('click', () => { showPopupSlide(popupIndex - 1); startPopupTimer(); });
+                popupNextBtn.addEventListener('click', () => { showPopupSlide(popupIndex + 1); startPopupTimer(); });
+                document.addEventListener('keydown', (e) => {
+                    if (!popup || popup.classList.contains('hidden')) return;
+                    if (e.key === 'ArrowLeft') showPopupSlide(popupIndex - 1);
+                    if (e.key === 'ArrowRight') showPopupSlide(popupIndex + 1);
+                });
+                showPopupSlide(0);
+            } else {
+                if (popupPrevBtn) popupPrevBtn.remove();
+                if (popupNextBtn) popupNextBtn.remove();
+                if (popupSlides.length === 1) showPopupSlide(0);
+            }
+
             // Show popup on page load after 3 seconds delay
-            if (popup && popupContent) {
+            if (popup && popupContent && popupSlides.length > 0) {
                 setTimeout(() => {
                     popup.classList.remove('hidden');
                     void popup.offsetWidth;
                     popupContent.classList.remove('scale-95', 'opacity-0');
                     popupContent.classList.add('scale-100', 'opacity-100');
+                    startPopupTimer();
                     if (typeof feather !== 'undefined') {
                         feather.replace();
                     }
@@ -1320,6 +1391,7 @@ Private Hospital in Ranchi
                 if (!popupContent || !popup) return;
                 popupContent.classList.remove('scale-100', 'opacity-100');
                 popupContent.classList.add('scale-95', 'opacity-0');
+                clearInterval(popupTimer);
                 setTimeout(() => {
                     popup.classList.add('hidden');
                 }, 300);
