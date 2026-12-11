@@ -1270,7 +1270,7 @@ Private Hospital in Ranchi
             <button id="close-popup" class="absolute top-2 right-2 md:top-3 md:right-3 z-10 w-8 h-8 md:w-9 md:h-9 bg-black/60 hover:bg-black/80 rounded-full flex items-center justify-center transition-all duration-300 text-white cursor-pointer shadow-lg outline-none" aria-label="Close Popup">
                 <i data-feather="x" class="w-4 h-4 md:w-5 md:h-5"></i>
             </button>
-            <a href="contact.php" class="popup-slide block w-full h-full" data-until="2026-12-19">
+            <a href="https://nabh.co/training/climate-change-resilience-and-sustainability-in-healthcare-19-dec-2026/" target="_blank" rel="noopener noreferrer" class="popup-slide block w-full h-full" data-until="2026-12-19">
                 <img src="assets/popup/3rd-nabh-popup.webp" width="864" height="1080"
                     alt="NABH Training Programme on Climate Change Resilience and Sustainability in Healthcare at Raj Hospitals, Ranchi on December 19, 2026, 10:00 AM to 5:30 PM. Fee: INR 4,000 + GST."
                     class="w-auto h-auto max-w-[90vw] max-h-[85vh] object-contain block mx-auto rounded-lg">
