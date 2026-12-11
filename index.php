@@ -1270,8 +1270,13 @@ Private Hospital in Ranchi
             <button id="close-popup" class="absolute top-2 right-2 md:top-3 md:right-3 z-10 w-8 h-8 md:w-9 md:h-9 bg-black/60 hover:bg-black/80 rounded-full flex items-center justify-center transition-all duration-300 text-white cursor-pointer shadow-lg outline-none" aria-label="Close Popup">
                 <i data-feather="x" class="w-4 h-4 md:w-5 md:h-5"></i>
             </button>
-            <a href="contact.php" class="popup-slide block w-full h-full" data-until="2026-12-18">
-                <img src="assets/popup/popup-dr-asheem-narayan-dec-2026.webp" width="1000" height="2000"
+            <a href="contact.php" class="popup-slide block w-full h-full" data-until="2026-12-19">
+                <img src="assets/popup/3rd-nabh-popup.webp" width="864" height="1080"
+                    alt="NABH Training Programme on Climate Change Resilience and Sustainability in Healthcare at Raj Hospitals, Ranchi on December 19, 2026, 10:00 AM to 5:30 PM. Fee: INR 4,000 + GST."
+                    class="w-auto h-auto max-w-[90vw] max-h-[85vh] object-contain block mx-auto rounded-lg">
+            </a>
+            <a href="contact.php" class="popup-slide hidden w-full h-full" data-until="2026-12-18">
+                <img src="assets/popup/popup-dr-asheem-narayan-dec-2026.webp" width="1000" height="2000" loading="lazy"
                     alt="Dr. Asheem Narayan, Orthopaedics, OPD consultation and surgery at Raj Hospitals, 10 to 18 December, 5 PM to 7 PM. Appointments: 97714 88888"
                     class="w-auto h-auto max-w-[90vw] max-h-[85vh] object-contain block mx-auto rounded-lg">
             </a>
@@ -1326,15 +1331,40 @@ Private Hospital in Ranchi
                     return true;
                 });
             let popupIndex = 0;
-            // Rotate posters every 5 seconds once the popup is open; a manual click restarts the timer
+            // Rotate posters every 5 seconds on desktop once open; pause on hover and disable auto-rotate on mobile
             let popupTimer = null;
+            let isPopupHovered = false;
+            const mobilePopupQuery = window.matchMedia('(max-width: 767px)');
+            const isPopupAutoPaused = () => isPopupHovered || mobilePopupQuery.matches || (popupContent && popupContent.matches(':hover'));
             const startPopupTimer = () => {
                 clearInterval(popupTimer);
-                if (popupSlides.length < 2) return;
+                if (popupSlides.length < 2 || isPopupAutoPaused()) return;
                 popupTimer = setInterval(() => {
-                    if (!popup.classList.contains('hidden')) showPopupSlide(popupIndex + 1);
+                    if (!popup.classList.contains('hidden') && !isPopupAutoPaused()) showPopupSlide(popupIndex + 1);
                 }, 5000);
             };
+            if (popupContent) {
+                popupContent.addEventListener('mouseenter', () => {
+                    isPopupHovered = true;
+                    clearInterval(popupTimer);
+                });
+                popupContent.addEventListener('mouseleave', () => {
+                    isPopupHovered = false;
+                    if (popup && !popup.classList.contains('hidden')) startPopupTimer();
+                });
+            }
+            const handlePopupViewportChange = () => {
+                if (mobilePopupQuery.matches) {
+                    clearInterval(popupTimer);
+                } else if (popup && !popup.classList.contains('hidden')) {
+                    startPopupTimer();
+                }
+            };
+            if (typeof mobilePopupQuery.addEventListener === 'function') {
+                mobilePopupQuery.addEventListener('change', handlePopupViewportChange);
+            } else if (typeof mobilePopupQuery.addListener === 'function') {
+                mobilePopupQuery.addListener(handlePopupViewportChange);
+            }
             const popupDots = document.getElementById('popup-dots');
             const popupPrevBtn = document.getElementById('popup-prev');
             const popupNextBtn = document.getElementById('popup-next');
@@ -1391,6 +1421,7 @@ Private Hospital in Ranchi
                 if (!popupContent || !popup) return;
                 popupContent.classList.remove('scale-100', 'opacity-100');
                 popupContent.classList.add('scale-95', 'opacity-0');
+                isPopupHovered = false;
                 clearInterval(popupTimer);
                 setTimeout(() => {
                     popup.classList.add('hidden');
